@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row align-items-center g-4">
+        <div class="col-md-3 text-center">
+            {% if company.logo %}
+                <img src="{{ company.logo.url }}" class="img-fluid rounded" alt="{{ company.name }}">
+            {% else %}
+                <i class="bi bi-building fs-1"></i>
+            {% endif %}
+        </div>
+        <div class="col-md-9">
+            <h1>{{ company.name }}</h1>
+            <p class="lead">{{ company.description }}</p>
+            <p><i class="bi bi-geo-alt"></i> {{ company.address }}, {{ company.city }}, {{ company.state }}, {{ company.country }}</p>
+            <p><i class="bi bi-clock"></i> {{ company.business_hours }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

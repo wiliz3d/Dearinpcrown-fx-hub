@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Exchange Rates</h1>
+
+    <form method="get" class="mb-4">
+        <div class="input-group" style="max-width: 400px;">
+            <input type="text" name="q" value="{{ query }}" class="form-control"
+                   placeholder="Search currency (e.g. USD)">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Currency</th>
+                    <th>Buy Rate (₦)</th>
+                    <th>Sell Rate (₦)</th>
+                    <th>Last Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for currency in currencies %}
+                <tr>
+                    <td>{{ currency.flag_emoji }} <strong>{{ currency.code }}</strong> — {{ currency.name }}</td>
+                    <td>{{ currency.exchange_rate.buy_rate }}</td>
+                    <td>{{ currency.exchange_rate.sell_rate }}</td>
+                    <td><span class="badge bg-secondary">{{ currency.exchange_rate.last_updated|timesince }} ago</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-center text-muted">No matching currencies found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

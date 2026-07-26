@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Contact Us</h1>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><i class="bi bi-envelope"></i> {{ company.email|default:"Not provided" }}</li>
+                <li class="list-group-item"><i class="bi bi-telephone"></i> {{ company.phone_number|default:"Not provided" }}</li>
+                <li class="list-group-item"><i class="bi bi-geo-alt"></i> {{ company.address }}, {{ company.city }}, {{ company.state }}</li>
+                <li class="list-group-item"><i class="bi bi-clock"></i> {{ company.business_hours|default:"Not provided" }}</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h5>Follow Us</h5>
+            <div class="d-flex gap-3 fs-4">
+                {% if company.facebook_url %}<a href="{{ company.facebook_url }}" class="text-dark"><i class="bi bi-facebook"></i></a>{% endif %}
+                {% if company.twitter_url %}<a href="{{ company.twitter_url }}" class="text-dark"><i class="bi bi-twitter-x"></i></a>{% endif %}
+                {% if company.instagram_url %}<a href="{{ company.instagram_url }}" class="text-dark"><i class="bi bi-instagram"></i></a>{% endif %}
+                {% if company.whatsapp_number %}<a href="https://wa.me/{{ company.whatsapp_number }}" class="text-dark"><i class="bi bi-whatsapp"></i></a>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

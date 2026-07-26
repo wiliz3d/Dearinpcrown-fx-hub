@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-2">Market Reference Rates</h1>
+    <p class="text-muted">
+        These are indicative parallel-market reference rates — not the company's official buy/sell rates.
+        See <a href="{% url 'currencies:public_rates' %}">Company Exchange Rates</a> for what we actually trade at.
+    </p>
+
+    {% for rate in rates %}
+    <div class="card mb-3 {% if rate.is_stale_fallback %}border-warning{% endif %}">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">{{ rate.currency }}</h5>
+                <span class="badge {% if rate.is_live %}bg-success{% elif rate.is_stale_fallback %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                    {% if rate.is_live %}Live{% elif rate.is_stale_fallback %}Fallback{% else %}Reference{% endif %}
+                </span>
+            </div>
+            <div class="row mt-2">
+                <div class="col-6">Buy: <strong>₦{{ rate.buy_rate }}</strong></div>
+                <div class="col-6">Sell: <strong>₦{{ rate.sell_rate }}</strong></div>
+            </div>
+            <small class="text-muted">Last updated {{ rate.last_updated|timesince }} ago</small>
+            {% if rate.message %}
+            <div class="alert alert-warning mt-2 mb-0 py-1 px-2 small">{{ rate.message }}</div>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No market reference rates have been set yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
