@@ -1,0 +1,20 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<h1 class="mb-4">Market Reference Rates</h1>
+<p class="text-muted">Editing these currently happens via <a href="/admin/market/marketrate/">Django admin</a> (Step 5).</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th>Currency</th><th>Buy</th><th>Sell</th><th>Source</th><th>Last Updated</th></tr></thead>
+        <tbody>
+            {% for rate in rates %}
+            <tr>
+                <td>{{ rate.currency.code }}</td><td>₦{{ rate.buy_rate }}</td><td>₦{{ rate.sell_rate }}</td>
+                <td><span class="badge bg-secondary">{{ rate.get_source_display }}</span></td>
+                <td>{{ rate.last_updated|timesince }} ago</td>
+            </tr>
+            {% empty %}<tr><td colspan="5" class="text-center text-muted">No market rates set.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

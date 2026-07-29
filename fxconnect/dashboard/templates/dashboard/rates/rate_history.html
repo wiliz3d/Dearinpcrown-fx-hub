@@ -1,0 +1,19 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<h1 class="mb-4">Rate History</h1>
+<div class="table-responsive">
+    <table class="table table-sm table-striped">
+        <thead><tr><th>Currency</th><th>Prev Buy</th><th>New Buy</th><th>Prev Sell</th><th>New Sell</th><th>Changed By</th><th>When</th></tr></thead>
+        <tbody>
+            {% for h in history %}
+            <tr>
+                <td>{{ h.currency.code }}</td><td>{{ h.previous_buy_rate|default:"—" }}</td><td>{{ h.new_buy_rate }}</td>
+                <td>{{ h.previous_sell_rate|default:"—" }}</td><td>{{ h.new_sell_rate }}</td>
+                <td>{{ h.changed_by|default:"—" }}</td><td>{{ h.changed_at|timesince }} ago</td>
+            </tr>
+            {% empty %}<tr><td colspan="7" class="text-center text-muted">No history yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

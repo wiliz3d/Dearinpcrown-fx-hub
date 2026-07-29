@@ -1,0 +1,12 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<h1 class="mb-4">Delete Exchange Rate</h1>
+<div class="card p-4 shadow-sm" style="max-width:500px;">
+    <p>Are you sure you want to delete the rate for <strong>{{ rate.currency.code }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'dashboard:rate_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

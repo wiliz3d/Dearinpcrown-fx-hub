@@ -8,6 +8,10 @@ urlpatterns = [
     path('', include('core.urls')),
     path('', include('currencies.urls')),
     path('', include('company.urls')),
+    path('', include('market.urls')),
+    path('', include('converter.urls')),
+    path('', include('accounts.urls')),
+    path('dashboard/', include('dashboard.urls')),
 ]
 
 if settings.DEBUG:

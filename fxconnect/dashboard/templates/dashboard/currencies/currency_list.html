@@ -1,0 +1,21 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Currencies</h1>
+    <a href="{% url 'dashboard:currency_add' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Currency</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th>Code</th><th>Name</th><th>Symbol</th><th>Active</th><th></th></tr></thead>
+        <tbody>
+            {% for c in currencies %}
+            <tr>
+                <td>{{ c.flag_emoji }} {{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.symbol }}</td>
+                <td>{% if c.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Inactive</span>{% endif %}</td>
+                <td><a href="{% url 'dashboard:currency_edit' c.id %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

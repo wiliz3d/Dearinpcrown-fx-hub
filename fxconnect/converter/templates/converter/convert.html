@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 600px;">
+    <h1 class="mb-4">Currency Converter</h1>
+
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" class="card p-4 shadow-sm">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Amount</label>
+            {{ form.amount }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Foreign Currency</label>
+            {{ form.foreign_currency }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Direction</label>
+            {{ form.direction }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Rate to Use</label>
+            {{ form.rate_source }}
+        </div>
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-arrow-left-right"></i> Convert
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="card mt-4 border-success">
+        <div class="card-body text-center">
+            <p class="text-muted mb-1">
+                {{ result.amount }} {{ result.from_code }} =
+            </p>
+            <h2 class="text-success">{{ result.result }} {{ result.to_code }}</h2>
+            <hr>
+            <p class="small text-muted mb-0">
+                Using the <strong>{{ result.rate_source|title }} {{ result.rate_type_used|title }} Rate</strong>:
+                {{ result.rate_used }} last updated {{ result.last_updated|timesince }} ago.
+            </p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

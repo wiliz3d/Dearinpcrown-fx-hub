@@ -12,6 +12,7 @@ gunicorn = "*"
 requests = "*"
 psycopg2-binary = "*"
 django-environ = "*"
+dj-database-url = "*"
 
 [dev-packages]
 

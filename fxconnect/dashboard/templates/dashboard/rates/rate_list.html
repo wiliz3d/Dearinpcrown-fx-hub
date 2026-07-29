@@ -1,0 +1,26 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Exchange Rates</h1>
+    {% if request.user.is_editor %}<a href="{% url 'dashboard:rate_add' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Rate</a>{% endif %}
+</div>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th>Currency</th><th>Buy</th><th>Sell</th><th>Updated By</th><th>Last Updated</th><th></th></tr></thead>
+        <tbody>
+            {% for rate in rates %}
+            <tr>
+                <td>{{ rate.currency.flag_emoji }} {{ rate.currency.code }}</td>
+                <td>₦{{ rate.buy_rate }}</td><td>₦{{ rate.sell_rate }}</td>
+                <td>{{ rate.updated_by|default:"—" }}</td><td>{{ rate.last_updated|timesince }} ago</td>
+                <td>
+                    {% if request.user.is_editor %}<a href="{% url 'dashboard:rate_edit' rate.id %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>{% endif %}
+                    {% if request.user.is_admin %}<a href="{% url 'dashboard:rate_delete' rate.id %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>{% endif %}
+                </td>
+            </tr>
+            {% empty %}<tr><td colspan="6" class="text-center text-muted">No exchange rates yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

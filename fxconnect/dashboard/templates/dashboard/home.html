@@ -1,0 +1,40 @@
+{% extends 'dashboard_base.html' %}
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm"><div class="card-body">
+            <i class="bi bi-cash-stack fs-2 text-primary"></i>
+            <h3>{{ total_currencies }}</h3><p class="text-muted mb-0">Active Currencies</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm"><div class="card-body">
+            <i class="bi bi-currency-exchange fs-2 text-success"></i>
+            <h3>{{ total_rates }}</h3><p class="text-muted mb-0">Published Rates</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm"><div class="card-body">
+            <i class="bi bi-building fs-2 text-secondary"></i>
+            <h5>{{ company.name }}</h5><p class="text-muted mb-0">Active Deployment</p>
+        </div></div>
+    </div>
+</div>
+
+<h5>Recent Rate Updates</h5>
+<div class="table-responsive">
+    <table class="table table-sm">
+        <thead><tr><th>Currency</th><th>New Buy</th><th>New Sell</th><th>By</th><th>When</th></tr></thead>
+        <tbody>
+            {% for h in recent_changes %}
+            <tr>
+                <td>{{ h.currency.code }}</td><td>₦{{ h.new_buy_rate }}</td><td>₦{{ h.new_sell_rate }}</td>
+                <td>{{ h.changed_by|default:"—" }}</td><td>{{ h.changed_at|timesince }} ago</td>
+            </tr>
+            {% empty %}<tr><td colspan="5" class="text-muted text-center">No rate changes yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
